@@ -5,7 +5,7 @@ Tout fonctionne sur cet ordinateur : l'interface, le serveur et la base de donn�
 **Aucun abonnement, aucun serveur, aucun nom de domaine, aucune connexion Internet nécessaires.**
 
 ## 1. Installer
-1. Copier le fichier **`DREAD-ROYAL-Installation-1.0.0.exe`** sur l'ordinateur (clé USB, WhatsApp, e-mail…).
+1. Copier le fichier **`DREAD-ROYAL-Installation-1.0.1.exe`** sur l'ordinateur (clé USB, WhatsApp, e-mail…).
 2. Double-cliquer dessus.
    - Si Windows affiche « **Windows a protégé votre ordinateur** » : cliquer sur **Informations complémentaires** puis **Exécuter quand même** (message normal pour un logiciel non signé par un éditeur payant).
 3. Suivre l'assistant (en français) : un raccourci **DREAD ROYAL** est créé sur le Bureau.
@@ -20,6 +20,10 @@ Vous devez immédiatement choisir **votre** mot de passe (8 caractères minimum,
 Ensuite : **Paramètres → Salon** (adresse, téléphone, IFU), **Prestations** (vérifier les tarifs), **Personnel**, **Utilisateurs & rôles**, **Stock**, puis **Caisse → Ouvrir la caisse**.
 
 > Si un message indique qu'un **composant Microsoft Visual C++** manque, l'application ouvre la page de téléchargement Microsoft : installez-le (gratuit), puis relancez DREAD ROYAL.
+
+## Mot de passe oublié
+- **Propriétaire** : sur l'ordinateur du salon, dans DREAD ROYAL, menu **Aide → Mot de passe oublié (propriétaire)**. Un code provisoire s'affiche (notez-le) ; vous choisissez ensuite un nouveau mot de passe. Vos données ne sont pas touchées.
+- **Employé** : le propriétaire le réinitialise dans **Utilisateurs & rôles** (icône clé).
 
 ## 3. Sauvegardes — très important
 - Automatiques **chaque jour à 13 h et 19 h** (si l'ordinateur est allumé), et à la demande : **Paramètres → Sauvegardes → Sauvegarder maintenant**.

@@ -11,6 +11,30 @@ import { AppModule } from './app.module';
 import { configureApp } from './setup';
 import { PrismaService } from './prisma/prisma.service';
 import { seedBaseData } from './seed/base-data';
+import { randomInt } from 'crypto';
+import { hashPassword } from './modules/auth/auth.module';
+import { AuditService } from './common/audit.service';
+import type { INestApplication } from '@nestjs/common';
+
+/**
+ * Mot de passe oublié (application Windows uniquement, depuis le menu de l'ordinateur du salon) :
+ * attribue un code provisoire aux comptes Propriétaire actifs, les déverrouille, ferme leurs sessions
+ * et impose le choix d'un nouveau mot de passe. Les données ne sont pas modifiées.
+ */
+export async function resetOwnerPasswords(app: INestApplication): Promise<{ usernames: string[]; password: string }> {
+  const prisma = app.get(PrismaService);
+  const owners = await prisma.user.findMany({ where: { active: true, role: { code: 'OWNER' } } });
+  if (!owners.length) throw new Error('Aucun compte propriétaire actif');
+  const alphabet = 'ABCDEFGHJKLMNPQRSTUVWXYZ';
+  const password = `Royal${Array.from({ length: 4 }, () => alphabet[randomInt(alphabet.length)]).join('')}${randomInt(1000, 9999)}`;
+  const passwordHash = await hashPassword(password);
+  for (const u of owners) {
+    await prisma.user.update({ where: { id: u.id }, data: { passwordHash, mustChangePassword: true, failedLogins: 0, lockedUntil: null } });
+    await prisma.session.updateMany({ where: { userId: u.id, revokedAt: null }, data: { revokedAt: new Date() } });
+    await app.get(AuditService).log({ userId: null, action: 'PASSWORD_RESET', entity: 'User', entityId: u.id, summary: `Mot de passe oublié : réinitialisation locale du compte ${u.username} depuis l'ordinateur du salon` });
+  }
+  return { usernames: owners.map((u) => u.username), password };
+}
 
 export interface DesktopOptions {
   port: number;

@@ -121,7 +121,34 @@ function buildMenu() {
     },
     {
       label: 'Aide',
-      submenu: [{ label: 'À propos', click: () => dialog.showMessageBox(win, { type: 'info', title: 'DREAD ROYAL', message: `DREAD ROYAL Management System ${app.getVersion()}`, detail: 'Votre couronne, votre identité.\n\nDonnées enregistrées sur cet ordinateur.\nSauvegardes : ' + backupDir }) }],
+      submenu: [
+        {
+          label: 'Mot de passe oublié (propriétaire)…',
+          click: async () => {
+            if (!nest) return dialog.showMessageBox(win, { type: 'warning', message: 'Patientez la fin du démarrage de DREAD ROYAL.' });
+            const r = await dialog.showMessageBox(win, {
+              type: 'question', buttons: ['Annuler', 'Créer un code provisoire'], defaultId: 1, cancelId: 0, title: 'Mot de passe oublié',
+              message: 'Créer un nouveau mot de passe provisoire pour le compte Propriétaire ?',
+              detail: 'Vos données (ventes, clients, caisse…) ne sont pas modifiées. Le code provisoire s’affichera une seule fois : notez-le. Vous choisirez ensuite un nouveau mot de passe.',
+            });
+            if (r.response !== 1) return;
+            try {
+              const { resetOwnerPasswords } = require(path.join(root, 'api', 'dist', 'desktop.js'));
+              const out = await resetOwnerPasswords(nest);
+              log(`Mot de passe propriétaire réinitialisé localement (${out.usernames.join(', ')})`);
+              await dialog.showMessageBox(win, {
+                type: 'info', title: 'Code provisoire', message: 'Nouveau mot de passe provisoire',
+                detail: `Identifiant : ${out.usernames.join(' ou ')}\nMot de passe provisoire : ${out.password}\n\nNotez-le maintenant (respectez les majuscules), puis connectez-vous : un nouveau mot de passe vous sera demandé.`,
+              });
+              win.loadURL(`http://127.0.0.1:${APP_PORT}/login/`);
+            } catch (e) {
+              dialog.showErrorBox('Réinitialisation impossible', e.message);
+            }
+          },
+        },
+        { type: 'separator' },
+        { label: 'À propos', click: () => dialog.showMessageBox(win, { type: 'info', title: 'DREAD ROYAL', message: `DREAD ROYAL Management System ${app.getVersion()}`, detail: 'Votre couronne, votre identité.\n\nDonnées enregistrées sur cet ordinateur.\nSauvegardes : ' + backupDir }) },
+      ],
     },
   ];
   Menu.setApplicationMenu(Menu.buildFromTemplate(template));

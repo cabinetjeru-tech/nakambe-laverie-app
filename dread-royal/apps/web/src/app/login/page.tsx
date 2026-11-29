@@ -54,6 +54,10 @@ export default function LoginPage() {
           </Field>
           {error && <p className="rounded-lg bg-red-50 px-3 py-2 text-sm text-red-700">{error}</p>}
           <Button type="submit" size="lg" className="w-full" loading={busy}>Se connecter</Button>
+          <details className="text-xs text-neutral-500">
+            <summary className="cursor-pointer hover:text-neutral-800">Mot de passe oublié ?</summary>
+            <p className="mt-2 leading-relaxed"><b>Employé</b> : demandez au propriétaire de réinitialiser votre mot de passe (Utilisateurs &amp; rôles).<br /><b>Propriétaire</b> : sur l&apos;ordinateur du salon, menu <b>Aide → Mot de passe oublié (propriétaire)</b> dans l&apos;application DREAD ROYAL.</p>
+          </details>
           <div className="border-t pt-3">
             <button type="button" onClick={() => setServerOpen(!serverOpen)} className="flex items-center gap-1.5 text-xs text-neutral-500 hover:text-neutral-800"><Server className="h-3.5 w-3.5" />Adresse du serveur</button>
             {serverOpen && (
